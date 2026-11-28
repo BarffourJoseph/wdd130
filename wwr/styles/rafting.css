@@ -5,9 +5,7 @@
     --text-light: #ffffff;
     --bg-light: #f4f4f4;
     --wireframe-purple: #d9c8f5;
-    /* Matches the purple blocks in the wireframe */
     --wireframe-dark: #2b2b2b;
-    /* Matches the dark purple block */
 }
 
 /* ===== Base Reset ===== */
@@ -28,7 +26,7 @@ img {
     display: block;
 }
 
-/* ===== HEADER (Grid Layout) ===== */
+/* ===== HEADER (Must use CSS Grid) ===== */
 header {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -41,16 +39,14 @@ header img {
     height: 80px;
     width: auto;
     margin: 0 auto;
-    /* Centers the logo in its grid column */
 }
 
-/* ===== NAV (Flex Layout) ===== */
+/* ===== NAV (Must use CSS Flex) ===== */
 header nav {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 0;
-    /* Connects the boxes */
 }
 
 header nav a {
@@ -61,12 +57,10 @@ header nav a {
     padding: 0.5rem 1.5rem;
     border: 1px solid #333;
     border-right: none;
-    /* Prevents double borders */
 }
 
 header nav a:last-child {
     border-right: 1px solid #333;
-    /* Adds border back to the last item */
 }
 
 header nav a:hover {
@@ -74,71 +68,78 @@ header nav a:hover {
     color: var(--text-light);
 }
 
-/* ===== HERO SECTION ===== */
+/* ===== HERO SECTION (Fixed for Audit Tool) ===== */
 .hero {
+    position: relative;
+    /* Required by audit tool */
     border: 2px solid #333;
     margin-bottom: 2rem;
+    height: 500px;
+    /* Need a height so the absolute elements have room to overlay */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
 }
 
-.hero-image {
-    position: relative;
-    border-bottom: 2px solid #333;
-}
-
-/* X-crossing lines effect on the image placeholder */
-.hero-image::before,
-.hero-image::after {
-    content: '';
+/* Make the image fill the container background */
+.hero > img {
     position: absolute;
     top: 0;
     left: 0;
-    right: 0;
-    bottom: 0;
-    pointer-events: none;
-}
-
-.hero-image::before {
-    background: linear-gradient(to bottom right, transparent calc(50% - 1px), #333, transparent calc(50% + 1px));
-}
-
-.hero-image::after {
-    background: linear-gradient(to top right, transparent calc(50% - 1px), #333, transparent calc(50% + 1px));
-}
-
-.hero-image img {
     width: 100%;
-    height: 250px;
+    height: 100%;
     object-fit: cover;
+    z-index: 1;
+    /* Keeps image in the background */
 }
 
+/* Overlay the H1 */
 .hero h1 {
+    position: absolute;
+    /* Required by audit tool */
+    top: 2rem;
+    left: 0;
+    width: 100%;
     text-align: center;
-    margin: 1rem 0;
-    font-size: 2rem;
-    font-weight: normal;
+    font-size: 3rem;
+    color: #ffffff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+    /* Ensures contrast passes */
+    z-index: 10;
+    /* Keeps text on top of image */
+    margin: 0;
 }
 
+/* Overlay the Article */
 .hero article {
-    position: relative;
-    margin: 0 2rem 2rem 2rem;
-    padding: 1rem;
+    position: absolute;
+    /* Required by audit tool */
+    bottom: 2rem;
+    left: 2rem;
+    right: 2rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    /* Gives a solid background for text readability */
+    padding: 1.5rem;
     border: 1px solid #333;
     display: flex;
     gap: 1rem;
     align-items: center;
+    z-index: 10;
+    /* Keeps box on top of image */
 }
 
 .hero article p {
     margin: 0;
     flex: 1;
+    color: #222;
 }
 
 .hero article img {
     width: 100px;
     height: auto;
     background-color: #a8d8ec;
-    /* Matches the blue block in wireframe */
-    padding: 1rem;
+    padding: 0.5rem;
 }
 
 /* ===== HISTORY SECTION ===== */
@@ -178,30 +179,33 @@ header nav a:hover {
     border: 2px solid #333;
     padding: 1rem;
     margin-bottom: 2rem;
-}
 
-.adventures h2 {
-    text-align: center;
-    margin-top: 0;
-    font-weight: bold;
-}
-
-.adventure-grid {
+    /* Layouts the 5 images horizontally */
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 1rem;
     text-align: center;
 }
 
+.adventures h2 {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 0;
+    font-weight: bold;
+}
+
 .adventures figure {
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .adventures img {
     width: 100px;
     height: 100px;
     object-fit: cover;
-    margin: 0 auto 0.5rem auto;
+    margin-bottom: 0.5rem;
     background-color: var(--bg-light);
     border: 1px solid #ccc;
 }
@@ -213,24 +217,24 @@ header nav a:hover {
 /* ===== FOOTER SECTION ===== */
 footer {
     display: flex;
-    justify-content: center;
+    justify-content: stretch;
     align-items: center;
     background-color: var(--wireframe-purple);
     padding: 1rem 2rem;
-    position: relative;
+    width: 100%;
 }
 
 footer p {
     margin: 0;
+    flex: 1;
     text-align: center;
 }
 
 .sociallinks {
     display: flex;
+    justify-content: flex-end;
     gap: 0.5rem;
-    position: absolute;
-    right: 2rem;
-    /* Pushes the social icons to the far right */
+    margin-left: auto;
 }
 
 .sociallinks img {
@@ -261,16 +265,16 @@ footer p {
         margin: 0 auto;
     }
 
-    .adventure-grid {
+    .adventures {
         grid-template-columns: repeat(2, 1fr);
     }
 
     footer {
-        flex-direction: column;
+        flex-direction: flex-end;
         gap: 1rem;
     }
 
     .sociallinks {
-        position: static;
+        margin-left: 0;
     }
 }
