@@ -39,7 +39,7 @@
 
         <!-- Contact Form -->
         <section class="contact-form">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.5955636900285!2d-1.7053014250055023!3d6.696908493298627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdb9933fc81b2bb%3A0xa88c9364fc37bf98!2sKasapreko%20PLC%20-%20Tanoso%20Factory!5e0!3m2!1sen!2sus!4v1796507484227!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe> </iframe>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.5955636900285!2d-1.7053014250055023!3d6.696908493298627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdb9933fc81b2bb%3A0xa88c9364fc37bf98!2sKasapreko%20PLC%20-%20Tanoso%20Factory!5e0!3m2!1sen!2sus!4v1796507484227!5m2!1sen!2sus" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
             <h2>Send Us a Message</h2>
 
@@ -54,19 +54,24 @@
                 <fieldset>
                     <legend>Purpose of Message</legend>
 
-                    <label>
-                        <input type="radio" name="purpose" value="General Inquiry" required>
+                    <label for="general">
+                        <input type="radio" id="general" name="purpose" value="General Inquiry" required>
                         General Inquiry
                     </label>
 
-                    <label>
-                        <input type="radio" name="purpose" value="Reservation Question">
+                    <label for="reservation">
+                        <input type="radio" id="reservation" name="purpose" value="Reservation Question">
                         Reservation Question
                     </label>
 
-                    <label>
-                        <input type="radio" name="purpose" value="Website Suggestion">
+                    <label for="suggestion">
+                        <input type="radio" id="suggestion" name="purpose" value="Website Suggestion">
                         Website Suggestion
+                    </label>
+
+                    <label for="newsletter">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        Please subscribe me to the monthly newsletter
                     </label>
                 </fieldset>
 
