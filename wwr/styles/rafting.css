@@ -113,23 +113,19 @@ fieldset label {
 /* Footer */
 
 footer {
-    background-color: #d4c6f0;
-    padding: 15px;
-    margin-top: 20px;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.sociallinks {
+.socialmedia {
     display: flex;
     gap: 10px;
 }
 
-.sociallinks img {
+.socialmedia img {
     width: 30px;
-    height: 30px;
+    height: auto;
 }
 
 /* Header */
